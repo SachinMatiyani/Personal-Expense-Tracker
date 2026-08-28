@@ -7,5 +7,33 @@
 </head>
 <body>
     <h1>Personal Expense Tracker💰</h1>
+    <a href="/add-expense">Add Expense</a>
+    <h2>Your Expenses</h2>
+    {% if expenses %}
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Expense</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.id }}</td>
+                <td>{{ expense.expense_name }}</td>
+                <td>₹{{ expense.amount }}</td>
+                <td>
+                    <a href="/edit-expense/{{ expense.id }}">Edit</a>
+                    <form action="/delete-expense/{{ expense.id }}" method="Post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No expenses added yet.</p>
+    {% endif %}
+
 </body>
 </html>
