@@ -1,5 +1,6 @@
 from flask import Flask, render_template, redirect, request
 from flask_sqlalchemy import SQLAlchemy
+from datetime import date as dt_date
 
 app = Flask(__name__)
 
@@ -11,6 +12,8 @@ class Expense(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     expense_name = db.Column(db.String(100), nullable=False)
     amount = db.Column(db.Float, nullable=False)
+    category = db.Column(db.String(50), nullable=False)
+    date = db.Column(db.Date, nullable=False, default=dt_date.today)
 
 @app.route("/")
 def homepage():
@@ -28,17 +31,21 @@ def add_expense():
 
         expense_name = request.form["expense_name"]
         amount = request.form["amount"]
+        category = request.form["category"]
+        expense_date = dt_date.fromisoformat(request.form["date"])
 
         new_expense = Expense(
             expense_name=expense_name,
-            amount=amount
+            amount=amount,
+            category=category,
+            date=expense_date
         )
 
         db.session.add(new_expense)
         db.session.commit()
 
-        return "Expense added successfully!"
-    
+        return redirect("/")
+
     return render_template("add_expense.html")
 
 @app.route("/delete-expense/<int:id>", methods=["POST"])
@@ -60,6 +67,8 @@ def edit_expense(id):
 
         expense.expense_name = request.form["expense_name"]
         expense.amount = request.form["amount"]
+        expense.category = request.form["category"]
+        expense.date = dt_date.fromisoformat(request.form["date"])
 
         db.session.commit()
 

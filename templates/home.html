@@ -10,21 +10,23 @@
     <a href="/add-expense">Add Expense</a>
     <h2>Your Expenses</h2>
     {% if expenses %}
-        <table border="1">
+        <table>
             <tr>
-                <th>ID</th>
+                <th>Date</th>
+                <th>Category</th>
                 <th>Expense</th>
                 <th>Amount</th>
                 <th>Action</th>
             </tr>
             {% for expense in expenses %}
             <tr>
-                <td>{{ expense.id }}</td>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.category }}</td>
                 <td>{{ expense.expense_name }}</td>
                 <td>₹{{ expense.amount }}</td>
                 <td>
                     <a href="/edit-expense/{{ expense.id }}">Edit</a>
-                    <form action="/delete-expense/{{ expense.id }}" method="Post">
+                    <form action="/delete-expense/{{ expense.id }}" method="Post" style="display: inline;">
                         <button type="submit">Delete</button>
                     </form>
                 </td>
